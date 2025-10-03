@@ -1,4 +1,5 @@
 import asyncio
+import multiprocessing
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -152,4 +153,8 @@ async def main():
 
 
 if __name__ == "__main__":
+    try:  # noqa: SIM105
+        multiprocessing.set_start_method("spawn")
+    except RuntimeError:
+        pass
     asyncio.run(main())
