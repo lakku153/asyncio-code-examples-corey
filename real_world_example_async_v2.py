@@ -1,5 +1,4 @@
 import asyncio
-import multiprocessing
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -52,7 +51,9 @@ async def download_single_image(
 
 
 async def download_images(urls: list) -> list[Path]:
-    async with httpx.AsyncClient() as client:
+    async with (
+        httpx.AsyncClient() as client
+    ):  # using the same session for downloading each file
         async with asyncio.TaskGroup() as tg:
             tasks = [
                 tg.create_task(download_single_image(client, url, img_num))
@@ -153,8 +154,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    try:  # noqa: SIM105
-        multiprocessing.set_start_method("spawn")
-    except RuntimeError:
-        pass
     asyncio.run(main())

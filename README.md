@@ -45,3 +45,26 @@ You don’t get true parallelism on CPU-bound code
 ## when words like get,fetch, network requests, database queries appears, task is more likely ioobound task
 
 # if possible to use built in libraries like httpx, aiohttp, aiofiles, we should use these rather than traditional asyncio
+
+## coroutine: functions that are defined using the async keywords. theese are awaitables.
+
+## futures: task is completed but result will be available later
+
+## time.sleep() is not awaitable, thus no concurrency will be achived annd it will blcok all the code. rahter use asyncio.sleep()
+
+## task: task schedules the coroutines into the event loop
+
+## event loop execution always happens from top to bottom order without depending on the execution of code corouitne.
+
+## it's necessary to be careful while using threads beacuse if one thread fail, the entire script may terminate and it can interrupt the entire execution of program.
+
+## we can limit the tasks executing in multithreading simultaneously using semaphore. and in the multiprocessing we can define the max_workers
+
+asynchronous sources:
+
+for databases: asynchronous drivers are in market
+for files: aiofiles
+for web requests: httpx
+for other: traditional method
+
+### if sometimes, script is ran into 0 sec or 0.1sec that likely caused because of the tasks never executed or they ran very partially.

@@ -8,9 +8,9 @@ import aiofiles
 import httpx
 from PIL import Image
 
-DOWNLOAD_LIMIT = 4
-CPU_WORKERS = os.cpu_count()
-
+DOWNLOAD_LIMIT = 4  # max downloads at the same time
+CPU_WORKERS = os.cpu_count()  # will be equal to the total nno. of cores
+print(f"total workers are {CPU_WORKERS}")
 
 IMAGE_URLS = [
     "https://images.unsplash.com/photo-1516117172878-fd2c41f4a759?w=1920&h=1080&fit=crop",
